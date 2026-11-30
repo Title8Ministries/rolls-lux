@@ -1,0 +1,1135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Rolls Lux | Chauffeured Rolls-Royce in Miami and Columbus</title>
+<meta name="description" content="Rolls Lux provides private chauffeur service in Miami and Columbus for airport transfers, corporate events, and evenings in a Rolls-Royce Ghost.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500&amp;display=swap">
+<style>
+:root { --ink:#07080B; --silver:#E7EAF0; --muted:#9AA3B2; --cobalt:#2447C8; --margin:clamp(1.25rem,5vw,5rem); }
+*, *::before, *::after { box-sizing:border-box; }
+html { background:var(--ink); color:var(--silver); }
+body { margin:0; font:400 17px/1.6 "Inter Tight",sans-serif; }
+h1, h2, p { margin:0; }
+a { color:inherit; text-decoration:none; }
+a:focus-visible { outline:1px solid var(--silver); outline-offset:5px; }
+.caps { font-size:11px; font-weight:500; letter-spacing:.28em; text-transform:uppercase; }
+.display { font:400 clamp(2.4rem,6.2vw,6rem)/1.02 "Instrument Serif",Georgia,serif; letter-spacing:-.01em; }
+#stars { position:fixed; inset:0; width:100%; height:100lvh; pointer-events:none; }
+#measure { position:fixed; height:100lvh; visibility:hidden; pointer-events:none; }
+main { position:relative; }
+header { position:fixed; z-index:3; inset:0 0 auto; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:1.35rem var(--margin); }
+header a { justify-self:end; text-align:right; }
+header { transition:transform .9s cubic-bezier(.16,1,.3,1), opacity .9s; }
+.chrome-away header { transform:translateY(-110%); opacity:0; }
+header img { display:block; height:34px; width:auto; }
+.action { position:relative; display:inline-block; width:max-content; max-width:100%; }
+.action::after { content:""; position:absolute; inset:auto 0 -5px; height:1px; background:var(--cobalt); transform:scaleX(0); transform-origin:left; transition:transform .65s cubic-bezier(.16,1,.3,1); }
+.action:is(:hover,:focus-visible)::after { transform:scaleX(1); }
+#clock { position:fixed; z-index:3; right:var(--margin); bottom:calc(1.25rem + env(safe-area-inset-bottom)); opacity:.6; font-variant-numeric:tabular-nums; pointer-events:none; }
+#arrival { position:relative; height:100svh; overflow:hidden; }
+#door { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; }
+#opening { position:absolute; left:var(--margin); right:var(--margin); bottom:22%; }
+#opening .caps, #cabin .caps { color:var(--muted); margin-bottom:1rem; }
+#closing { position:absolute; inset:0 var(--margin); display:grid; place-items:center; text-align:center; pointer-events:none; }
+#cue { position:absolute; bottom:calc(1.2rem + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); display:grid; justify-items:center; gap:.7rem; color:var(--muted); pointer-events:none; }
+#cue i { position:relative; height:44px; width:1px; background:currentColor; }
+#cue i::after { content:""; position:absolute; width:3px; height:3px; border-radius:50%; left:-1px; background:var(--silver); animation:travel 2.5s cubic-bezier(.25,.1,.25,1) infinite; }
+@keyframes travel { from { transform:translateY(0); } to { transform:translateY(41px); } }
+#cabin { min-height:100svh; padding:clamp(8rem,22svh,16rem) var(--margin) 0; display:flex; flex-direction:column; align-items:flex-start; }
+.intro { max-width:30rem; }
+.intro > p:last-child { margin-top:1.7rem; color:var(--muted); }
+.word { display:inline-block; overflow:hidden; vertical-align:bottom; padding:.08em .055em .14em; margin:-.08em -.055em -.14em; }
+.word-inner { display:inline-block; }
+.motion .reveal .word-inner { transform:translateY(110%) skewY(5deg); }
+.motion .revealed .word-inner { transform:translateY(0) skewY(0); transition:transform 1.1s cubic-bezier(.16,1,.3,1) calc(var(--word)*60ms); }
+.motion .departed .word-inner { transform:translateY(-115%) skewY(-4deg); transition:transform .52s cubic-bezier(.4,0,.2,1) calc(var(--word)*30ms); }
+.reveal { --rest:var(--silver); }
+.reveal.caps, .intro > p:last-child { --rest:var(--muted); }
+.motion .revealed .word-ink {
+  background:linear-gradient(90deg,var(--rest) 44%,#fff 50%,var(--rest) 56%) no-repeat;
+  background-size:var(--beam,550%) 100%;
+  background-position:var(--beam-end,0px) 0;
+  background-clip:text;
+  color:transparent;
+  background-repeat:repeat-x;
+  animation:sweep 1.35s ease-out both;
+}
+@keyframes sweep { from { background-position:var(--beam-start,100%) 0; } }
+.snap .reveal .word-inner, .snap .reveal .word-ink { transition:none!important; animation:none!important; }
+.motion #closing .reveal { visibility:hidden; }
+.motion #closing .revealed { visibility:visible; }
+@media (max-width:699px) {
+  header { column-gap:.55rem; }
+  header .caps { letter-spacing:.16em; }
+  header { grid-template-columns:auto 1fr; }
+  header > span.caps { display:none; }
+  header img { height:28px; }
+  #clock { letter-spacing:.2em; transition:opacity .8s; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .action::after { transition:none; }
+  #door, #opening, #cue { display:none; }
+}
+
+:root { --ivory:#F3F0E9; --room-ink:#0B0C10; --room-muted:#5E6470; --heavy:cubic-bezier(.16,1,.3,1); }
+header, #clock { z-index:5; }
+header::before {
+  content:""; position:absolute; z-index:-1; inset:0 0 -40px; pointer-events:none;
+  background:linear-gradient(var(--header-color,var(--ink)) calc(100% - 40px),transparent);
+}
+.cinematic header::before { opacity:0; }
+.logo { display:grid; align-items:center; }
+.logo > * { grid-area:1 / 1; transition:opacity .65s var(--heavy); }
+.logo-wordmark { font:400 2rem/1 "Instrument Serif",Georgia,serif; opacity:0; }
+.room header { --header-color:var(--ivory); }
+.room .logo-wordmark { opacity:1; }
+.snap header { transition:none; }
+.snap.chrome-away header { transform:translateY(-110%); opacity:0; }
+.room header, .room #clock { color:var(--room-ink); }
+.room header img { opacity:0; }
+header:focus-within { transform:none; opacity:1; }
+button, input, select, textarea { font:inherit; color:inherit; }
+button { background:none; border:0; cursor:pointer; padding:0; }
+:where(button,input,select,textarea):focus-visible { outline:1px solid currentColor; outline-offset:5px; }
+.room :focus-visible { outline-color:var(--room-ink); }
+.screen { position:relative; height:100svh; overflow:hidden; }
+.scene-film, .ride-shade { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.scene-film { object-fit:cover; opacity:0; }
+#ride { filter:brightness(.68); }
+.ride-shade {
+  background:linear-gradient(90deg,rgba(7,8,11,.86),transparent 62%),
+    linear-gradient(0deg,rgba(7,8,11,.8),transparent 46%);
+  opacity:0;
+}
+.stop { position:absolute; left:var(--margin); right:var(--margin); bottom:17%; max-width:28rem; }
+#exit-copy { position:fixed; z-index:3; bottom:calc(100svh * .17); }
+.stop:not(.in-scene) { visibility:hidden; }
+.stop .display, #sky .display, #reserve .display { font-size:clamp(2rem,4.4vw,4.2rem); }
+.stop > p:last-child:not(:first-child), .section-copy { margin-top:1.2rem; color:var(--muted); --rest:var(--muted); }
+.eyebrow { color:var(--muted); margin-bottom:1rem; }
+.chapter { padding:clamp(7rem,20svh,15rem) var(--margin); }
+#sky { min-height:150svh; padding-block:clamp(5.5rem,14svh,9rem) 0; }
+.sky-copy { position:sticky; top:clamp(5.5rem,14svh,9rem); width:fit-content; max-width:100%; }
+#sky .section-copy { max-width:25rem; }
+.sky-controls { display:flex; flex-wrap:wrap; align-items:baseline; gap:.85rem 1.6rem; margin-top:2.4rem; }
+.sky-controls button { color:var(--muted); }
+.sky-controls button[aria-pressed="true"] { color:var(--silver); }
+.sky-controls button[aria-pressed="true"]::after { transform:scaleX(1); }
+.sky-controls input { color-scheme:dark; background:none; border:0; border-bottom:1px solid var(--muted); border-radius:0; padding:.2rem 0; min-width:0; }
+#sky-caption { margin-top:1.7rem; color:var(--muted); }
+#fleet .display { font-size:clamp(2.9rem,7vw,7rem); }
+#fleet, #cities, #standard { padding-block:clamp(5rem,14svh,10rem); }
+.fleet-list { display:grid; gap:clamp(3rem,9svh,6rem); }
+.fleet-ghost { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,46vw); align-items:center; gap:2rem; }
+.fleet-ghost.no-photo { grid-template-columns:minmax(0,1fr); }
+.spec { color:var(--muted); margin-top:.9rem; }
+.ghost-photo { overflow:hidden; margin:0; }
+.ghost-photo img {
+  display:block; width:100%; height:auto;
+  --ghost-mask:linear-gradient(90deg,transparent 0%,black 5%,black 95%,transparent 100%),
+    linear-gradient(transparent 0%,black 7%,black 93%,transparent 100%);
+  -webkit-mask-image:var(--ghost-mask);
+  -webkit-mask-composite:source-in;
+  mask-image:var(--ghost-mask);
+  mask-composite:intersect;
+  filter:brightness(.86) contrast(1.06);
+}
+.motion .ghost-photo { clip-path:inset(0 100% 0 0); }
+.motion .ghost-photo.seen { clip-path:inset(0); transition:clip-path 1.4s var(--heavy); }
+.snap .ghost-photo { transition:none!important; }
+#cities { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5rem; align-content:center; }
+#cities .eyebrow { margin:.8rem 0 1.7rem; }
+#cities ul { padding:0; margin:0; list-style:none; color:var(--muted); }
+#cities li { --rest:var(--muted); }
+#cities li + li { margin-top:.32rem; }
+#standard { min-height:100svh; display:flex; align-items:center; }
+#white { position:fixed; z-index:2; inset:0; background:var(--ivory); opacity:0; pointer-events:none; }
+#reserve { position:relative; z-index:3; background:var(--ivory); color:var(--room-ink); padding-top:14svh; padding-bottom:calc(4rem + env(safe-area-inset-bottom)); }
+/* Offset the remaining pin travel and the space above the booking heading. */
+.motion #reserve { margin-top:calc(-14svh - 30lvh - 5.5rem); background:transparent; }
+#reserve .reveal { --rest:var(--room-ink); }
+.motion #reserve .revealed .word-ink {
+  background-image:linear-gradient(90deg,var(--room-ink) 44%,var(--cobalt) 50%,var(--rest) 56%);
+  animation-name:ivory-sweep;
+}
+@keyframes ivory-sweep {
+  from { background-position:var(--beam-start,100%) 0; }
+  99% { color:transparent; }
+  to { background-position:var(--beam-end,0px) 0; color:var(--rest); }
+}
+.snap.motion #reserve .revealed .word-ink { color:var(--rest); }
+#reserve .eyebrow, #reserve .section-copy { color:var(--room-muted); --rest:var(--room-muted); }
+.reserve-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(2rem,8vw,9rem); }
+.fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.65rem 1.7rem; }
+.field { position:relative; display:grid; align-content:end; gap:.45rem; min-width:0; border-bottom:1px solid rgba(11,12,16,.25); }
+.field::after { content:""; position:absolute; inset:auto 0 -1px; height:1px; background:var(--cobalt); transform:scaleX(0); transform-origin:left; transition:transform .65s var(--heavy); pointer-events:none; }
+.field:focus-within::after { transform:scaleX(1); }
+.field label { color:var(--room-muted); }
+.field :is(input,select,textarea) { width:100%; min-width:0; background:none; border:0; border-radius:0; padding:.1rem 0 .45rem; font-size:17px; }
+.field :is(input,select,textarea):focus-visible { outline:none; }
+.field select { appearance:none; padding-right:1.3rem; }
+.field:has(select)::before { content:"↓"; position:absolute; right:0; bottom:.45rem; pointer-events:none; }
+.field textarea { resize:vertical; }
+.field-wide { grid-column:1 / -1; }
+.form-action { margin-top:2.4rem; padding-top:1.6rem; border-top:1px solid var(--room-ink); }
+.form-action button { color:var(--room-ink); font-size:15px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; }
+.form-action .action::after { transform:scaleX(.4); }
+.form-action .action:is(:hover,:focus-visible)::after { transform:scaleX(1); }
+.form-action button span { display:inline-block; transition:transform .35s var(--heavy); }
+.form-action button:is(:hover,:focus-visible) span { transform:translateX(4px); }
+#form-status { color:var(--room-muted); }
+footer { margin-top:clamp(5rem,14svh,10rem); display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; opacity:.55; }
+@media (max-width:699px) {
+  #ride { object-position:72% 50%; filter:brightness(.6); }
+  #exit { object-position:70% 50%; }
+  .fleet-ghost, #cities, .reserve-grid, .fields { grid-template-columns:minmax(0,1fr); }
+  .fleet-ghost { gap:1.5rem; }
+  #cities { gap:4rem; }
+  .reserve-grid { gap:3rem; }
+}
+.static-scenes :is(#door,#opening,#cue) { display:none; }
+.static-scenes [data-scene="ride"] { height:auto; display:grid; gap:4rem; padding:6rem var(--margin); }
+.static-scenes [data-scene="ride"] .stop { position:relative; inset:auto; visibility:visible; }
+.static-scenes [data-scene="exit"] { height:40svh; }
+.static-scenes #exit { opacity:1; }
+.static-scenes #exit-copy { position:absolute; bottom:17%; visibility:visible; }
+.static-scenes #reserve { background:var(--ivory); }
+#reserve:focus { outline:none; }
+[hidden] { display:none!important; }
+@media (prefers-reduced-motion:reduce) {
+  header, .logo > *, .field::after, .form-action button span { transition:none; }
+}
+.ghost-photo { position:relative; }
+.ghost-photo video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .6s;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,black 5%,black 95%,transparent 100%),linear-gradient(180deg,transparent 0%,black 7%,black 93%,transparent 100%);
+  -webkit-mask-composite:source-in; mask-image:linear-gradient(90deg,transparent 0%,black 5%,black 95%,transparent 100%),linear-gradient(180deg,transparent 0%,black 7%,black 93%,transparent 100%); mask-composite:intersect;
+  filter:brightness(.86) contrast(1.06); }
+.ghost-photo video.ready { opacity:1; }
+#clock.away { opacity:0; }
+.ghost-photo img, .ghost-photo video { -webkit-mask-image:none !important; mask-image:none !important; }
+
+#ghost { position:relative; height:340lvh; }
+.ghost-stage { position:sticky; top:0; height:100lvh; overflow:hidden; opacity:0; }
+#ghost .ghost-photo { position:absolute; inset:0; clip-path:none !important; }
+#ghost .ghost-photo img, #ghost .ghost-photo video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:brightness(.9) contrast(1.05); }
+.ghost-shade { position:absolute; inset:0; pointer-events:none; background:linear-gradient(0deg,rgba(7,8,11,.82),transparent 44%); }
+.ghost-copy { position:absolute; left:var(--margin); right:var(--margin); bottom:calc(100lvh - 100svh + 12svh); }
+.ghost-copy .display { font-size:clamp(2.9rem,7vw,7rem); }
+@media (prefers-reduced-motion:reduce) { #ghost { height:100lvh; } .ghost-stage { opacity:1; } }
+</style>
+</head>
+<body>
+<div id="measure" aria-hidden="true"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<header>
+  <span class="caps">Miami · Columbus</span>
+  <div class="logo">
+    <img src="assets/logo-clear.png" alt="Rolls Lux">
+    <span class="logo-wordmark" aria-hidden="true">Rolls Lux</span>
+  </div>
+  <a class="caps action" href="#reserve">Request the car</a>
+</header>
+<main>
+  <section id="arrival" aria-label="The door">
+    <video id="door" muted playsinline preload="auto" poster="assets/door-poster.jpg" src="assets/door.mp4" aria-hidden="true"></video>
+    <div id="opening">
+      <p class="caps reveal">Your door</p>
+      <h1 class="display reveal">Your evening is <em>waiting.</em></h1>
+    </div>
+    <div id="closing"><p class="display reveal">The noise stays <em>outside.</em></p></div>
+    <div id="cue" aria-hidden="true"><i></i><span class="caps">Scroll</span></div>
+  </section>
+  <section id="cabin" aria-label="The cabin">
+    <div class="intro">
+      <p class="caps reveal">Rolls Lux · Miami · Columbus</p>
+      <h2 class="display"><span class="reveal">Three cars.</span><br><span class="reveal">Two cities.</span><br><span class="reveal">One standard.</span></h2>
+      <p class="reveal">Rolls-Royce Ghost, gloss black, cobalt cabin, with an Aston Martin DBX and a Mercedes-AMG G63 beside it. A chauffeur who knows your name and your evening. Weddings, galas, airports, and nights that deserve an arrival.</p>
+    </div>
+  </section>
+  <section class="screen" aria-label="The ride" data-scene="ride">
+    <video class="scene-film" id="ride" muted playsinline preload="auto" poster="assets/ride-poster.jpg" src="assets/ride.mp4" aria-hidden="true"></video>
+    <div class="ride-shade" aria-hidden="true"></div>
+    <div class="stop">
+      <p class="caps eyebrow reveal">The airport</p>
+      <h2 class="display reveal">On the tarmac before you <em>land.</em></h2>
+      <p class="reveal">Flights tracked, luggage handled, private terminals and commercial arrivals alike.</p>
+    </div>
+    <div class="stop">
+      <p class="caps eyebrow reveal">The boardroom</p>
+      <h2 class="display reveal">One arrival, <em>coordinated.</em></h2>
+      <p class="reveal">Client visits, corporate events and executive travel, with a single point of contact.</p>
+    </div>
+    <div class="stop">
+      <p class="caps eyebrow reveal">The evening</p>
+      <h2 class="display reveal">The city, at <em>your</em> pace.</h2>
+      <p class="reveal">Dinners, galas, weddings and nights that deserve an arrival.</p>
+    </div>
+  </section>
+  <section id="sky" class="chapter" aria-labelledby="sky-title">
+    <div class="sky-copy">
+      <div class="intro">
+        <p class="caps eyebrow reveal">Your night's sky</p>
+        <h2 id="sky-title" class="display reveal">Choose the night. We will be <em>under it.</em></h2>
+        <p class="section-copy reveal">Pick the city and the date. These are the stars that will be over your arrival at nine in the evening.</p>
+      </div>
+      <div class="sky-controls">
+        <button type="button" class="action" data-city="Miami" aria-pressed="true">Miami</button>
+        <button type="button" class="action" data-city="Columbus" aria-pressed="false">Columbus</button>
+        <input type="date" id="sky-date" max="9999-12-31" aria-label="Date for your night's sky">
+      </div>
+      <p id="sky-caption" class="caps" aria-live="polite"></p>
+    </div>
+  </section>
+  <section id="ghost" aria-label="Rolls-Royce Ghost">
+    <div class="ghost-stage">
+      <figure class="ghost-photo">
+        <img src="assets/ghost-black-poster.jpg" width="1280" height="720" decoding="async" alt="Rolls-Royce Ghost, black edition">
+        <video id="ghostfilm" muted playsinline preload="auto" src="assets/ghost-black.mp4" aria-hidden="true"></video>
+      </figure>
+      <div class="ghost-shade" aria-hidden="true"></div>
+      <div class="ghost-copy">
+        <p class="caps eyebrow reveal">The flagship</p>
+        <h2 class="display reveal">Rolls-Royce <em>Ghost</em></h2>
+        <p class="caps spec reveal">Gloss black · cobalt cabin · starlight headliner</p>
+      </div>
+    </div>
+  </section>
+  <section id="fleet" class="chapter" aria-label="The fleet">
+    <p class="caps eyebrow reveal">The fleet</p>
+    <div class="fleet-list">
+      <div>
+        <h2 class="display reveal">Aston Martin <em>DBX</em></h2>
+        <p class="caps spec reveal">Sport-luxury · for the arrival that moves fast</p>
+      </div>
+      <div>
+        <h2 class="display reveal">Mercedes-AMG <em>G63</em></h2>
+        <p class="caps spec reveal">Presence and security · for high-profile clients</p>
+      </div>
+    </div>
+  </section>
+  <section id="cities" class="chapter" aria-label="Two cities">
+    <div>
+      <h2 class="display reveal"><em>Miami</em></h2>
+      <p class="caps eyebrow reveal">Florida</p>
+      <ul>
+        <li class="reveal">Miami International (MIA)</li>
+        <li class="reveal">Miami-Opa locka Executive (OPF)</li>
+        <li class="reveal">Fort Lauderdale-Hollywood (FLL)</li>
+        <li class="reveal">Brickell, Downtown and Wynwood</li>
+        <li class="reveal">Miami Beach, Coral Gables and Coconut Grove</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="display reveal"><em>Columbus</em></h2>
+      <p class="caps eyebrow reveal">Ohio</p>
+      <ul>
+        <li class="reveal">John Glenn Columbus International (CMH)</li>
+        <li class="reveal">Rickenbacker International (LCK)</li>
+        <li class="reveal">Private and corporate terminals</li>
+        <li class="reveal">Downtown, the Arena District and the Short North</li>
+        <li class="reveal">New Albany, Dublin, Upper Arlington and Easton</li>
+      </ul>
+    </div>
+  </section>
+  <section id="standard" class="chapter" aria-label="The standard">
+    <p class="display"><span class="reveal">By Invitation.</span><br><span class="reveal">By Referral.</span><br><span class="reveal">By Trust.</span></p>
+  </section>
+  <section class="screen" aria-label="The handle" data-scene="exit">
+    <video class="scene-film" id="exit" muted playsinline preload="auto" poster="assets/exit-poster.jpg" src="assets/exit.mp4" aria-hidden="true"></video>
+  </section>
+  <section id="reserve" class="chapter" aria-labelledby="reserve-title">
+    <div class="reserve-grid">
+      <div class="intro">
+        <p class="caps eyebrow reveal">Request the car</p>
+        <h2 id="reserve-title" class="display reveal">Tell us the <em>night.</em></h2>
+        <p class="section-copy reveal">A coordinator answers personally and plans the rest, from flight tracking to the open door.</p>
+      </div>
+      <form id="booking">
+        <div class="fields">
+          <div class="field">
+            <label class="caps" for="name">Name</label>
+            <input id="name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label class="caps" for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+          </div>
+          <div class="field">
+            <label class="caps" for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email">
+          </div>
+          <div class="field">
+            <label class="caps" for="city">City</label>
+            <select id="city" name="city" autocomplete="address-level2"><option value="Miami">Miami, Florida</option><option value="Columbus">Columbus, Ohio</option></select>
+          </div>
+          <div class="field">
+            <label class="caps" for="service">Service</label>
+            <select id="service" name="service" autocomplete="off"><option value="">Choose a service</option><option>Executive airport transfer</option><option>Corporate event transport</option><option>Luxury city excursion</option><option>Something else</option></select>
+          </div>
+          <div class="field">
+            <label class="caps" for="car">Car</label>
+            <select id="car" name="car" autocomplete="off"><option value="">Choose a car</option><option>Rolls-Royce Ghost</option><option>Aston Martin DBX</option><option>Mercedes-AMG G63</option><option>Recommend one for me</option></select>
+          </div>
+          <div class="field">
+            <label class="caps" for="date">Date</label>
+            <input type="date" id="date" name="date" autocomplete="off">
+          </div>
+          <div class="field field-wide">
+            <label class="caps" for="notes">Notes</label>
+            <textarea id="notes" name="notes" rows="3" autocomplete="off"></textarea>
+          </div>
+        </div>
+        <div class="form-action">
+          <button type="submit" class="action">Request the car <span aria-hidden="true">↗</span></button>
+          <p id="form-status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+    <footer class="caps"><span>Rolls Lux · Miami · Columbus</span><span>Private preview</span></footer>
+  </section>
+</main>
+<div id="white" aria-hidden="true"></div>
+<div class="stop" id="exit-copy">
+  <p class="caps eyebrow reveal">Your stop</p>
+  <h2 class="display reveal">Step <em>out.</em></h2>
+</div>
+<time id="clock" class="caps" datetime="19:40">7:40 PM</time>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const select = (selector) => document.querySelector(selector);
+  const clamp = (n) => Math.max(0, Math.min(1, n));
+  const range = (n, start, end) => clamp((n - start) / (end - start));
+  const ease = (n) => n * n * (3 - 2 * n);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+  const canvas = select('#stars');
+  const ctx = canvas.getContext('2d');
+  const door = select('#door');
+  const clock = select('#clock');
+  const arrival = select('#arrival');
+  const opening = [...document.querySelectorAll('#opening .reveal')];
+  const closing = select('#closing .reveal');
+  const moving = !reduced && Boolean(window.gsap && window.ScrollTrigger);
+  const ride = select('[data-scene="ride"]');
+  const exit = select('[data-scene="exit"]');
+  const exitCopy = select('#exit-copy');
+  const sky = select('#sky');
+  const skyCopy = select('.sky-copy');
+  const phone = matchMedia('(max-width:699px)');
+  const white = select('#white');
+  const reserve = select('#reserve');
+  const photo = select('.ghost-photo');
+  const photoImage = photo.querySelector('img');
+  const rideShade = select('.ride-shade');
+  const stops = [...ride.querySelectorAll('.stop')];
+  const sceneLines = (element) => [...element.querySelectorAll('.reveal')];
+  const stopLines = stops.map(sceneLines);
+  const exitLines = sceneLines(exitCopy);
+  const normalLines = [...document.querySelectorAll('main section:not(.screen):not(#arrival) .reveal')];
+  const allLines = [...opening, closing, ...normalLines, ...stopLines.flat(), ...exitLines];
+  const expo = (n) => n === 1 ? 1 : 1 - 2 ** (-10 * n);
+  let width, height, points, sprites, frame = 0, lenis;
+  let ignition = 0, time = 0, lastFrame = 0, streakAt = Infinity, streakY = 0;
+  let cueDismissed = false, shotInProgress = false, shotId = 0, lastMinute = -1;
+  let seed = 773977;
+
+  function random() {
+    seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+
+  function makeSprite(radius, tint, dpr) {
+    const sprite = document.createElement('canvas');
+    const halo = radius > 1.05 ? 4.4 : radius * 2.1;
+    const size = Math.ceil(halo * dpr);
+    sprite.width = sprite.height = 2 * size;
+    const paint = sprite.getContext('2d');
+    const glow = paint.createRadialGradient(size, size, 0, size, size, halo * dpr);
+    glow.addColorStop(0, 'rgba(' + tint + ',1)');
+    glow.addColorStop(radius * dpr / size * .65, 'rgba(' + tint + ',.9)');
+    glow.addColorStop(radius * dpr / size, 'rgba(' + tint + ',.3)');
+    glow.addColorStop(1, 'rgba(' + tint + ',0)');
+    paint.fillStyle = glow;
+    paint.fillRect(0, 0, sprite.width, sprite.height);
+    return { sprite, size: sprite.width / dpr };
+  }
+
+  function fitStars() {
+    if (width === innerWidth) return;
+    width = innerWidth;
+    height = select('#measure').getBoundingClientRect().height;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+    const k = width < 700 ? .82 : 1.3;
+    const radii = [.36, .54, .8, 1.2, 1.6].map((r) => r * k);
+    const tints = ['220,230,255', '231,236,247', '241,239,234', '255,233,204'];
+    sprites = radii.map((radius) => tints.map((tint) => makeSprite(radius, tint, dpr)));
+    seed = 773977;
+    points = [];
+    const count = width < 700 ? 450 : 1100;
+    const spacing = Math.min(5.6, Math.sqrt(width * height / count) * .24);
+    while (points.length < count) {
+      const u = random(), v = random();
+      const cluster = .5 + .5 * Math.sin(u * 15 + v * 7) * Math.cos(v * 13 - u * 8);
+      const edge = Math.sin(Math.PI * u) * Math.sin(Math.PI * v);
+      if (random() > .39 + .34 * edge + .23 * cluster) continue;
+      const x = u * width, y = v * height;
+      if (points.some((point) => (point.x - x) ** 2 + (point.y - y) ** 2 < spacing ** 2)) continue;
+      const size = random(), tint = random();
+      const sprite = sprites[size < .39 ? 0 : size < .72 ? 1 : size < .91 ? 2 : size < .96 ? 3 : 4]
+        [tint < .12 ? 0 : tint < .52 ? 1 : tint < .91 ? 2 : 3];
+      points.push({
+        x, y, ...sprite,
+        threshold: Math.min(.995, Math.hypot((u - .49) * 1.08, v - .28) * .85 + random() * .3),
+        period: 2.8 + random() * 4.6, phase: random() * 2 * Math.PI,
+        depth: random() < .12 ? .06 : .62,
+        opacity: .58 + random() * .42,
+        litAt: ignition > 0 ? time - .6 : null
+      });
+    }
+    for (const point of points) {
+      const { x, y, sprite, size } = point;
+      point.fibre = { x, y, sprite, size };
+    }
+    if (skyActive && catalogue) arrangeSky(true);
+    drawStars();
+  }
+
+  const stars = {
+    ignite(progress, instant = false) {
+      const next = clamp(progress);
+      if (next === ignition && !instant) return;
+      if (next < 1) streakAt = Infinity;
+      if (next === 1 && ignition < 1 && !reduced) scheduleStreak();
+      ignition = next;
+      for (const point of points) {
+        if (point.threshold > ignition) point.litAt = null;
+        else if (point.litAt === null || instant) point.litAt = time - (instant ? .6 : 0);
+      }
+    }
+  };
+
+  function scheduleStreak() {
+    streakAt = time + 22 + random() * 18;
+    streakY = height * (.15 + .48 * random());
+  }
+
+  function drawStars() {
+    ctx.clearRect(0, 0, width, height);
+    for (const point of points) {
+      if (point.litAt === null || point.threshold > ignition) continue;
+      const breath = reduced ? .8 : 1 - point.depth * (.5 + .5 * Math.sin(time * 2 * Math.PI / point.period + point.phase));
+      const move = point.move;
+      if (move) {
+        const progress = expo(range(time, move.start, move.start + 2.6));
+        point.x = move.x + (move.toX - move.x) * progress;
+        point.y = move.y + (move.toY - move.y) * progress;
+        if (progress === 1) point.move = null;
+      }
+      const intensity = skyActive ? (point.catalogue ? 2.4 : .8) : 1;
+      ctx.globalAlpha = clamp(point.opacity * breath * intensity) * ease(clamp((time - point.litAt) / .6));
+      ctx.drawImage(point.sprite, point.x - point.size / 2, point.y - point.size / 2, point.size, point.size);
+    }
+    if (!reduced && time >= streakAt) {
+      const progress = (time - streakAt) / .9;
+      if (progress >= 1) scheduleStreak();
+      else {
+        const x = width * (.28 + .32 * progress);
+        const y = streakY + width * .053 * progress;
+        const dx = width * .14, dy = dx * .165;
+        ctx.strokeStyle = '#DCE6FF';
+        ctx.lineWidth = .65;
+        for (let part = 0; part < 14; part++) {
+          const t = part / 14, end = (part + 1) / 14;
+          ctx.globalAlpha = .21 * Math.sin(progress * Math.PI) * end ** 2;
+          ctx.beginPath();
+          ctx.moveTo(x - dx * (1 - t), y - dy * (1 - t));
+          ctx.lineTo(x - dx * (1 - end), y - dy * (1 - end));
+          ctx.stroke();
+        }
+      }
+    }
+    if (skyNameOpacity > 0 && time >= namesAt && named.length) {
+      ctx.font = '500 11px "Inter Tight", sans-serif';
+      ctx.letterSpacing = '1.5px';
+      ctx.fillStyle = '#E7EAF0';
+      ctx.globalAlpha = .72 * skyNameOpacity * (reduced || !moving ? 1 : range(time, namesAt, namesAt + .6));
+      const copy = skyCopy.getBoundingClientRect();
+      const viewportHeight = innerHeight;
+      const placed = [];
+      const overlaps = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+      for (const { point, name } of named) {
+        const textWidth = ctx.measureText(name).width;
+        const x = phone.matches ? point.x - textWidth / 2 : point.x + 10;
+        const y = phone.matches ? point.y + 16 : point.y + 3;
+        const bounds = { left:x, right:x + textWidth, top:y - 11, bottom:y + 2 };
+        if (bounds.left < 12 || bounds.right > width - 12 ||
+            bounds.top < 12 || bounds.bottom > viewportHeight - 12 ||
+            overlaps(bounds, copy) || placed.some((label) => overlaps(bounds, label))) continue;
+        ctx.fillText(name, x, y);
+        placed.push(bounds);
+        if (placed.length === 4) break;
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function split(element) {
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    let index = 0;
+    for (const node of nodes) {
+      const fragment = document.createDocumentFragment();
+      for (const word of node.textContent.split(/(\s+)/)) {
+        if (!word.trim()) {
+          fragment.append(word);
+          continue;
+        }
+        const wrapper = document.createElement('span');
+        wrapper.className = 'word';
+        wrapper.style.setProperty('--word', index++);
+        const inner = document.createElement('span');
+        inner.className = 'word-inner';
+        const ink = document.createElement('span');
+        ink.className = 'word-ink';
+        ink.textContent = word;
+        inner.append(ink);
+        wrapper.append(inner);
+        fragment.append(wrapper);
+      }
+      node.replaceWith(fragment);
+    }
+  }
+
+  function measureLight() {
+    for (const line of allLines) {
+      const bounds = line.getBoundingClientRect();
+      const beam = bounds.width * 3;
+      for (const word of line.querySelectorAll('.word')) {
+        const left = word.getBoundingClientRect().left - bounds.left;
+        word.style.setProperty('--beam', beam + 'px');
+        word.style.setProperty('--beam-start', -beam * .62 - left + 'px');
+        word.style.setProperty('--beam-end', bounds.width - beam * .38 - left + 'px');
+      }
+    }
+  }
+
+  function scrubber(video) {
+    let desired = 0, glide = 0, exact = false;
+    function seek() {
+      if (video.seeking || video.error || !Number.isFinite(video.duration)) return;
+      const target = glide * video.duration;
+      if (Math.abs(video.currentTime - target) >= (exact ? .001 : .016)) video.currentTime = target;
+    }
+    video.addEventListener('loadedmetadata', seek);
+    video.addEventListener('seeked', () => { if (exact) seek(); });
+    return {
+      target(progress, instant) {
+        if (desired !== progress) exact = false;
+        desired = progress;
+        if (instant) {
+          exact = true;
+          glide = desired;
+          seek();
+        }
+      },
+      tick(delta) {
+        glide += (desired - glide) * (1 - Math.exp(-delta * 16));
+        if (Math.abs(desired - glide) < .001) glide = desired;
+        seek();
+      }
+    };
+  }
+
+  const rideFilm = select('#ride');
+  const exitFilm = select('#exit');
+  const doorScrub = scrubber(door);
+  const rideScrub = scrubber(rideFilm);
+  const exitScrub = scrubber(exitFilm);
+  const films = [door, rideFilm, exitFilm];
+  const scrubs = [doorScrub, rideScrub, exitScrub];
+
+  function watchFilm(video) {
+    // A failed movie can still have a usable poster.
+    const poster = new Image();
+    let posterReady = false;
+    const update = () => {
+      const available = posterReady || (!video.error && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA);
+      video.style.visibility = available ? '' : 'hidden';
+      if (video === rideFilm) rideShade.style.visibility = available ? '' : 'hidden';
+    };
+    poster.onload = () => { posterReady = true; update(); };
+    poster.src = video.poster;
+    video.addEventListener('loadeddata', update);
+    video.addEventListener('error', update);
+    if (video !== door || video.error) update();
+  }
+
+  if (moving) addEventListener('touchstart', () => {
+    for (const video of films) {
+      if (!video.error) video.play().then(() => video.pause()).catch(() => {});
+    }
+  }, { once:true, passive:true });
+
+  function reveal(line, showing, leaving = false) {
+    line.classList.toggle('revealed', showing);
+    line.classList.toggle('departed', leaving);
+  }
+
+  function renderArrival(scene, instant = false) {
+    const fade = ease(range(scene, .74, .93));
+    document.body.classList.toggle('past-door', scene >= .995);
+    door.style.opacity = 1 - fade;
+    door.style.filter = 'brightness(' + (1 - fade * .96) + ')';
+    if (moving) doorScrub.target(range(scene, 0, .76), instant);
+    stars.ignite(range(scene, .70, .98), instant);
+    opening.forEach((line, index) => {
+      const leave = scene >= (index ? .38 : .16);
+      reveal(line, !leave, leave);
+    });
+    reveal(closing, scene >= .86);
+    if (scene > 0 || scrollY > 0) cueDismissed = true;
+    select('#cue').style.visibility = cueDismissed ? 'hidden' : '';
+  }
+
+  function renderStop(stop, lines, scene, start, leave, end) {
+    stop.classList.toggle('in-scene', scene >= start && scene < end);
+    for (const line of lines) reveal(line, scene >= start && scene < leave, scene >= leave);
+  }
+
+  function renderRide(scene, instant = false) {
+    const opacity = ease(range(scene, 0, .08)) * (1 - ease(range(scene, .92, 1)));
+    rideFilm.style.opacity = rideShade.style.opacity = opacity;
+    rideScrub.target(scene, instant);
+    const windows = [[.10, .30, .36], [.40, .60, .66], [.70, .86, .92]];
+    stops.forEach((stop, index) => renderStop(stop, stopLines[index], scene, ...windows[index]));
+  }
+
+  function setRoom(opacity) {
+    white.style.opacity = opacity;
+    document.body.classList.toggle('room', opacity > .5);
+  }
+
+  function renderExit(scene) {
+    exitFilm.style.opacity = ease(range(scene, 0, .1));
+    exitScrub.target(range(scene, 0, .76), true);
+    renderStop(exitCopy, exitLines, scene, .05, .40, .45);
+    setRoom(ease(range(scene, .78, .96)));
+  }
+
+  const degrees = Math.PI / 180;
+  const cities = { Miami:[25.7617, -80.1918], Columbus:[39.9612, -82.9988] };
+  const names = [
+    ['Sirius', 6.752, -16.72], ['Canopus', 6.399, -52.70], ['Arcturus', 14.261, 19.18],
+    ['Vega', 18.615, 38.78], ['Capella', 5.278, 46.00], ['Rigel', 5.242, -8.20],
+    ['Procyon', 7.655, 5.22], ['Betelgeuse', 5.919, 7.41], ['Altair', 19.846, 8.87],
+    ['Aldebaran', 4.599, 16.51], ['Spica', 13.420, -11.16], ['Antares', 16.490, -26.43],
+    ['Pollux', 7.755, 28.03], ['Fomalhaut', 22.961, -29.62], ['Deneb', 20.690, 45.28],
+    ['Regulus', 10.139, 11.97], ['Polaris', 2.530, 89.26]
+  ];
+  const eastern = 'America/New_York';
+  const localDate = new Intl.DateTimeFormat('en-CA', { timeZone:eastern, year:'numeric', month:'2-digit', day:'2-digit' });
+  const offset = new Intl.DateTimeFormat('en', { timeZone:eastern, timeZoneName:'shortOffset', hour:'numeric' });
+  const dateLabel = new Intl.DateTimeFormat('en-GB', { timeZone:eastern, day:'numeric', month:'long', year:'numeric' });
+  const skyDate = select('#sky-date');
+  const cityButtons = [...document.querySelectorAll('[data-city]')];
+  const dateParts = Object.fromEntries(localDate.formatToParts().map(({ type, value }) => [type, value]));
+  const defaultDate = new Date(dateParts.year + '-' + dateParts.month + '-' + dateParts.day + 'T12:00:00Z');
+  defaultDate.setUTCDate(defaultDate.getUTCDate() + 14);
+  skyDate.value = defaultDate.toISOString().slice(0, 10);
+  let city = 'Miami', date = skyDate.value, skyNameOpacity = 0, skyActive = false;
+  let catalogue, requestCatalogue, arrangement, named = [], namesAt = Infinity;
+
+  function arrivalTime() {
+    const local = Date.parse(date + 'T21:00:00Z');
+    const part = offset.formatToParts(local).find(({ type }) => type === 'timeZoneName').value;
+    const [, sign, hours, minutes] = /GMT([+-])(\d+)(?::(\d+))?/.exec(part) || [];
+    return local - (sign === '-' ? -1 : 1) * ((+hours || 0) * 60 + (+minutes || 0)) * 60000;
+  }
+
+  function syncChoice() {
+    for (const button of cityButtons) button.setAttribute('aria-pressed', button.dataset.city === city);
+    select('#sky-caption').textContent = city + ' · 9:00 PM · ' + dateLabel.format(arrivalTime());
+    select('#city').value = city;
+    select('#date').value = date;
+  }
+
+  function angularSimilarity(ra, dec, otherRA, otherDec) {
+    const a = dec * degrees, b = otherDec * degrees;
+    return Math.sin(a) * Math.sin(b) + Math.cos(a) * Math.cos(b) * Math.cos((ra - otherRA) * 15 * degrees);
+  }
+
+  function loadCatalogue() {
+    requestCatalogue ||= fetch('assets/stars.json').then((response) => {
+      if (!response.ok) return [];
+      return response.json();
+    }).then((rows) => {
+      const closest = new Map();
+      for (const [name, ra, dec] of names) {
+        let best = -Infinity, match;
+        for (const row of rows) {
+          const score = angularSimilarity(ra, dec, row[0], row[1]);
+          if (score > best) { best = score; match = row; }
+        }
+        if (match) closest.set(match, name.toUpperCase());
+      }
+      catalogue = rows.map((row) => [...row, closest.get(row)]).sort((a, b) => a[2] - b[2]);
+    }).catch(() => { catalogue = []; });
+    return requestCatalogue;
+  }
+
+  function arrangeSky(instant = false) {
+    if (!catalogue?.length) return;
+    const key = city + date + width;
+    if (key === arrangement && !instant) return;
+    arrangement = key;
+    skyActive = true;
+    const [latitude, longitude] = cities[city];
+    const lat = latitude * degrees;
+    const days = arrivalTime() / 86400000 + 2440587.5 - 2451545;
+    const centuries = days / 36525;
+    const sidereal = (280.46061837 + 360.98564736629 * days + .000387933 * centuries ** 2 -
+      centuries ** 3 / 38710000 + longitude) % 360;
+    const horizon = .62 * Math.hypot(width, height);
+    const cap = width < 700 ? 260 : 520;
+    const limit = Math.min(cap, points.length);
+    let index = 0;
+    named = [];
+    const field = [];
+    for (const [ra, dec, mag, kelvin, name] of catalogue) {
+      const hour = (sidereal - ra * 15) * degrees;
+      const declination = dec * degrees;
+      const up = Math.sin(lat) * Math.sin(declination) + Math.cos(lat) * Math.cos(declination) * Math.cos(hour);
+      if (up <= 0 || (!name && field.length >= limit)) continue;
+      const north = Math.sin(declination) * Math.cos(lat) - Math.cos(declination) * Math.cos(hour) * Math.sin(lat);
+      const east = -Math.cos(declination) * Math.sin(hour);
+      const azimuth = Math.atan2(east, north);
+      const radius = horizon * Math.acos(Math.min(1, up)) / (Math.PI / 2);
+      const x = width * .5 - radius * Math.sin(azimuth) * (phone.matches ? width * .36 / horizon : 1);
+      const y = phone.matches
+        ? innerHeight * .73 - radius * Math.cos(azimuth) * (innerHeight * .21 / horizon)
+        : height * .46 - radius * Math.cos(azimuth);
+      field.push({ x, y, mag, kelvin, name });
+    }
+    const visible = field.filter(({ name }) => name);
+    visible.push(...field.filter(({ name }) => !name).slice(0, Math.max(0, limit - visible.length)));
+    for (const { x, y, mag, kelvin, name } of visible.slice(0, limit)) {
+      const point = points[index++];
+      point.catalogue = true;
+      Object.assign(point, sprites[mag <= .5 ? 4 : mag <= 1.8 ? 3 : mag <= 3 ? 2 : 0]
+        [kelvin >= 8500 ? 0 : kelvin >= 6500 ? 1 : kelvin >= 4800 ? 2 : 3]);
+      if (instant || !moving) {
+        Object.assign(point, { x, y, move:null });
+      } else {
+        point.move = { x:point.x, y:point.y, toX:x, toY:y, start:time + random() * .5 };
+      }
+      if (name) named.push({ point, name });
+    }
+    for (let i = index; i < points.length; i++) {
+      points[i].catalogue = false;
+      points[i].move = null;
+    }
+    namesAt = instant || !moving ? time - .6 : time + 3.1;
+    drawStars();
+  }
+
+  async function activateSky() {
+    const revision = shotId;
+    await loadCatalogue();
+    if (revision === shotId && !shotInProgress) arrangeSky();
+  }
+
+  function restoreFibre() {
+    if (!skyActive) return;
+    skyActive = false;
+    arrangement = null;
+    named = [];
+    for (const point of points) Object.assign(point, point.fibre, { move:null, catalogue:false });
+  }
+
+  for (const button of cityButtons) button.addEventListener('click', () => {
+    city = button.dataset.city;
+    syncChoice();
+    activateSky();
+  });
+  skyDate.addEventListener('change', () => {
+    if (!skyDate.value || !skyDate.validity.valid) skyDate.value = date;
+    date = skyDate.value;
+    syncChoice();
+    activateSky();
+  });
+  syncChoice();
+
+  function updateClock() {
+    const max = root.scrollHeight - innerHeight;
+    const minute = Math.round(80 * clamp(max > 0 ? scrollY / max : 0));
+    if (minute === lastMinute) return;
+    lastMinute = minute;
+    const total = 40 + minute;
+    const minutes = String(total % 60).padStart(2, '0');
+    const hour = Math.floor(total / 60);
+    clock.textContent = (7 + hour) + ':' + minutes + ' PM';
+    clock.dateTime = (19 + hour) + ':' + minutes;
+  }
+
+  function animate(now) {
+    const delta = lastFrame ? Math.min(.05, (now - lastFrame) / 1000) : 0;
+    lastFrame = now;
+    time += delta;
+    if (!shotInProgress) {
+      if (moving) scrubs.forEach((scrub) => scrub.tick(delta));
+      if (!skyCentered()) skyNameOpacity = Math.max(0, skyNameOpacity - delta * 6);
+      drawStars();
+    }
+    frame = requestAnimationFrame(animate);
+  }
+
+  function removePhoto() {
+    photo.parentElement?.classList.add('no-photo');
+    photo.remove();
+    if (moving) requestAnimationFrame(() => { measureLight(); ScrollTrigger.refresh(); });
+  }
+  photoImage.addEventListener('error', removePhoto);
+  if (photoImage.complete && !photoImage.naturalWidth) removePhoto();
+
+  const scenes = [
+    { element:arrival, length:3.5, render:renderArrival },
+    { element:ride, length:4.2, render:renderRide },
+    { element:exit, length:3, render:renderExit }
+  ];
+  fitStars();
+  films.forEach(watchFilm);
+
+  if (moving) {
+    allLines.forEach(split);
+    root.classList.add('motion');
+    measureLight();
+    document.fonts.ready.then(measureLight);
+
+    const observer = new IntersectionObserver((entries) => {
+      if (shotInProgress) return;
+      for (const entry of entries) {
+        if (entry.isIntersecting) entry.target.classList.add(entry.target === photo ? 'seen' : 'revealed');
+      }
+    }, { rootMargin:'0px 0px -4% 0px' });
+    normalLines.forEach((line) => observer.observe(line));
+    if (photo.isConnected) observer.observe(photo);
+
+    gsap.registerPlugin(ScrollTrigger);
+    if (window.Lenis) {
+      lenis = new Lenis({ duration:1.15 });
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((seconds) => {
+        if (!document.hidden) lenis.raf(seconds * 1000);
+      });
+      gsap.ticker.lagSmoothing(0);
+    }
+    for (const scene of scenes) {
+      const sync = (trigger) => { if (!shotInProgress) scene.render(trigger.progress); };
+      scene.pin = ScrollTrigger.create({
+        trigger:scene.element, start:'top top', end:() => '+=' + height * scene.length,
+        pin:true, anticipatePin:1, invalidateOnRefresh:true, onUpdate:sync, onRefresh:sync
+      });
+      scene.render(scene.pin.progress);
+    }
+    if (photo.isConnected) gsap.fromTo(photoImage, { scale:1.06 }, {
+      scale:1, ease:'none',
+      scrollTrigger:{ trigger:photo, start:'top bottom', end:'bottom top', scrub:true, invalidateOnRefresh:true }
+    });
+  } else {
+    root.classList.add('static-scenes');
+    exit.append(exitCopy);
+    renderArrival(1, true);
+    drawStars();
+  }
+
+  const header = select('header');
+  let lastY = scrollY, scrollingDown = false, settleHeader;
+
+  function inCinematicScene() {
+    return scenes.some(({ element, pin }) => {
+      if (pin) return scrollY >= pin.start && scrollY < pin.end;
+      const bounds = element.getBoundingClientRect();
+      return bounds.top <= 0 && bounds.bottom > 0;
+    });
+  }
+
+  function hideChrome(hidden) {
+    root.classList.toggle('chrome-away', hidden);
+    header.inert = hidden;
+  }
+
+  function settleMobileHeader() {
+    if (shotInProgress || !phone.matches || inCinematicScene()) return;
+    const bandBottom = header.offsetHeight + 40;
+    const range = document.createRange();
+    const text = document.querySelectorAll('main :is(h2,p,li,label,button,.field input,.field select,.field textarea)');
+    const overlapsBand = Array.from(text).some((element) => {
+      const bounds = element.getBoundingClientRect();
+      if (bounds.bottom <= 0 || bounds.top >= bandBottom) return false;
+      range.selectNodeContents(element);
+      const fragments = range.getClientRects();
+      return fragments.length
+        ? Array.from(fragments).some((rect) => rect.top < bandBottom && rect.bottom > 0)
+        : bounds.height > 0;
+    });
+    if (overlapsBand) hideChrome(true);
+  }
+
+  function skyCentered() {
+    const bounds = sky.getBoundingClientRect();
+    const center = innerHeight / 2;
+    return bounds.top <= center && bounds.bottom > innerHeight * .98;
+  }
+
+  function update() {
+    if (shotInProgress) return;
+    const y = scrollY;
+    if (y !== lastY) scrollingDown = y > lastY;
+    lastY = y;
+    const cinematic = inCinematicScene();
+    root.classList.toggle('cinematic', cinematic);
+    hideChrome(cinematic ? scrollingDown && document.body.classList.contains('past-door') : scrollingDown);
+    clearTimeout(settleHeader);
+    if (phone.matches && !cinematic && !scrollingDown) settleHeader = setTimeout(settleMobileHeader, 120);
+    if (!moving) setRoom(reserve.getBoundingClientRect().top < innerHeight * .5 ? 1 : 0);
+    if (skyCentered()) skyNameOpacity = 1;
+    else if (reduced) skyNameOpacity = 0;
+    if (reduced) drawStars();
+    updateClock();
+  }
+
+  function skyVisible() {
+    const bounds = sky.getBoundingClientRect();
+    return bounds.top < innerHeight && bounds.bottom > 0;
+  }
+
+  const skyObserver = new IntersectionObserver(() => {
+    if (shotInProgress) return;
+    if (skyCentered()) skyNameOpacity = 1;
+    if (skyVisible()) activateSky();
+    if (reduced) drawStars();
+  });
+  skyObserver.observe(sky);
+
+  addEventListener('scroll', update, { passive:true });
+  addEventListener('resize', () => {
+    fitStars();
+    if (moving) measureLight();
+    update();
+  }, { passive:true });
+  if (!reduced && !document.hidden) frame = requestAnimationFrame(animate);
+  document.addEventListener('visibilitychange', () => {
+    if (reduced) return;
+    if (document.hidden) cancelAnimationFrame(frame);
+    else {
+      lastFrame = 0;
+      frame = requestAnimationFrame(animate);
+    }
+  });
+
+  for (const link of document.querySelectorAll('a[href="#reserve"]')) {
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (lenis) lenis.scrollTo(reserve, { duration:2.4 });
+      else reserve.scrollIntoView({ behavior:reduced ? 'instant' : 'smooth' });
+      reserve.focus({ preventScroll:true });
+    });
+  }
+  const booking = select('#booking');
+  booking.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!booking.reportValidity()) return;
+    booking.querySelector('button[type="submit"]').hidden = true;
+    select('#form-status').textContent = 'Preview only. This form is not connected yet.';
+  });
+
+  window.__marks = () => {
+    const max = Math.max(1, root.scrollHeight - innerHeight);
+    const mark = (element, scene) => {
+      const bounds = element.getBoundingClientRect();
+      return [scene?.pin?.start ?? (bounds.top + scrollY), scene?.pin?.end ?? (bounds.bottom + scrollY)]
+        .map((y) => clamp(y / max));
+    };
+    return {
+      arrival:mark(arrival, scenes[0]), cabin:mark(select('#cabin')), ride:mark(ride, scenes[1]), sky:mark(sky),
+      ghost:mark(select('#ghost')), fleet:mark(select('#fleet')), cities:mark(select('#cities')), standard:mark(select('#standard')),
+      exit:mark(exit, scenes[2]), reserve:mark(reserve)
+    };
+  };
+
+  window.__shot = async (progress) => {
+    const currentShot = ++shotId;
+    clearTimeout(settleHeader);
+    shotInProgress = true;
+    root.classList.add('snap');
+    const y = clamp(progress) * Math.max(0, root.scrollHeight - innerHeight);
+    if (lenis) lenis.scrollTo(y, { immediate:true, force:true });
+    else scrollTo(0, y);
+    if (moving) {
+      ScrollTrigger.update();
+      for (const scene of scenes) scene.render(scene.pin.progress, true);
+      for (const line of normalLines) reveal(line, line.getBoundingClientRect().top < innerHeight * .96);
+      if (photo.isConnected) photo.classList.toggle('seen', photo.getBoundingClientRect().top < innerHeight * .96);
+    } else setRoom(reserve.getBoundingClientRect().top < innerHeight * .5 ? 1 : 0);
+    const cinematic = inCinematicScene();
+    root.classList.toggle('cinematic', cinematic);
+    hideChrome(!cinematic);
+    lastY = scrollY;
+    updateClock();
+    skyNameOpacity = skyCentered() ? 1 : 0;
+    if (skyVisible() || sky.getBoundingClientRect().bottom <= 0) {
+      await loadCatalogue();
+      if (currentShot !== shotId) return;
+      arrangeSky(true);
+    } else restoreFibre();
+    drawStars();
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    if (currentShot === shotId) {
+      root.classList.remove('snap');
+      shotInProgress = false;
+    }
+  };
+  update();
+})();
+</script>
+<script>
+{ const f=document.querySelector('#reserve footer'), c=document.getElementById('clock'); if (f && c && 'IntersectionObserver' in window) new IntersectionObserver(e => c.classList.toggle('away', e[0].isIntersecting)).observe(f); }
+/* The Ghost film: scrubbed by its own position in the viewport. */
+(() => {
+  const v = document.getElementById('ghostfilm'); if (!v) return;
+  const sec = document.getElementById('ghost'), stage = sec.querySelector('.ghost-stage');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.remove(); return; }
+  v.addEventListener('error', () => v.remove());
+  let target = 0, busy = false;
+  const sync = () => {
+    const r = sec.getBoundingClientRect(), h = innerHeight;
+    const t = -r.top / Math.max(1, r.height - h);
+    const c = (n) => Math.max(0, Math.min(1, n));
+    stage.style.opacity = c((t + .22) / .2) * (1 - c((t - .93) / .07));
+    if (!v.isConnected || !v.duration) return;
+    const p = c((t + .04) / .8);
+    target = p * (v.duration - .05);
+    if (!busy && Math.abs(v.currentTime - target) > .02) { busy = true; v.currentTime = target; }
+  };
+  v.addEventListener('seeked', () => { busy = false; v.classList.add('ready'); sync(); });
+  v.addEventListener('loadeddata', () => { v.classList.add('ready'); sync(); });
+  addEventListener('scroll', sync, { passive:true }); sync();
+  addEventListener('touchstart', () => { const q = v.play(); if (q) q.then(() => v.pause()).catch(() => {}); }, { once:true, passive:true });
+  const shot = window.__shot;
+  if (shot) window.__shot = async (p) => { const out = await shot(p); busy = false; sync(); await new Promise(r => setTimeout(r, 250)); return out; };
+})();
+</script>
+</body>
+</html>
