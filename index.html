@@ -1116,7 +1116,6 @@ footer { margin-top:clamp(5rem,14svh,10rem); display:flex; flex-wrap:wrap; justi
 (() => {
   const v = document.getElementById('ghostfilm'); if (!v) return;
   const sec = document.getElementById('ghost'), stage = sec.querySelector('.ghost-stage');
-  const photo = sec.querySelector('.ghost-photo');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.remove(); return; }
   v.addEventListener('error', () => v.remove());
   let target = 0, busy = false;
@@ -1127,10 +1126,7 @@ footer { margin-top:clamp(5rem,14svh,10rem); display:flex; flex-wrap:wrap; justi
     stage.style.opacity = c(t / .12) * c(t / .12) * (3 - 2 * c(t / .12)) * (1 - c((t - .86) / .14));
     if (!v.isConnected || !v.duration) return;
     const p = c((t - .01) / .88);
-    /* The clip's door does not swing (3.0-3.9 s): dip to dark across it. */
-    const A = .37, B = .45, sm = (n) => { n = c(n); return n * n * (3 - 2 * n); };
-    target = p < A ? (p / A) * 2.7 : p < B ? 4.0 : 4.0 + ((p - B) / (1 - B)) * (v.duration - .05 - 4.0);
-    photo.style.opacity = p < (A + B) / 2 ? 1 - sm((p - (A - .08)) / .08) : sm((p - B) / .08);
+    target = p * (v.duration - .05);
     if (!busy && Math.abs(v.currentTime - target) > .02) { busy = true; v.currentTime = target; }
   };
   v.addEventListener('seeked', () => { busy = false; v.classList.add('ready'); sync(); });
