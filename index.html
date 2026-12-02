@@ -727,10 +727,10 @@ footer { margin-top:clamp(5rem,14svh,10rem); display:flex; flex-wrap:wrap; justi
   }
 
   function renderExit(scene) {
-    exitFilm.style.opacity = ease(range(scene, 0, .16));
-    exitScrub.target(.12 + .88 * range(scene, 0, .68), true);
+    exitFilm.style.opacity = ease(range(scene, 0, .1));
+    exitScrub.target(range(scene, 0, .76), true);
     renderStop(exitCopy, exitLines, scene, .05, .40, .45);
-    setRoom(ease(range(scene, .60, .96)));
+    setRoom(ease(range(scene, .78, .96)));
   }
 
   const degrees = Math.PI / 180;
@@ -911,7 +911,7 @@ footer { margin-top:clamp(5rem,14svh,10rem); display:flex; flex-wrap:wrap; justi
   const scenes = [
     { element:arrival, length:3.5, render:renderArrival },
     { element:ride, length:4.2, render:renderRide },
-    { element:exit, length:3.4, render:renderExit }
+    { element:exit, length:3, render:renderExit }
   ];
   fitStars();
   films.forEach(watchFilm);
