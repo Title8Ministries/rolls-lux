@@ -215,7 +215,7 @@ footer { margin-top:clamp(5rem,14svh,10rem); display:flex; flex-wrap:wrap; justi
 #clock.away { opacity:0; }
 .ghost-photo img, .ghost-photo video { -webkit-mask-image:none !important; mask-image:none !important; }
 
-#ghost { position:relative; height:340lvh; }
+#ghost { position:relative; height:370lvh; }
 .ghost-stage { position:sticky; top:0; height:100lvh; overflow:hidden; opacity:0; }
 #ghost .ghost-photo { position:absolute; inset:0; clip-path:none !important; }
 #ghost .ghost-photo img, #ghost .ghost-photo video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:brightness(.9) contrast(1.05); }
@@ -223,6 +223,13 @@ footer { margin-top:clamp(5rem,14svh,10rem); display:flex; flex-wrap:wrap; justi
 .ghost-copy { position:absolute; left:var(--margin); right:var(--margin); bottom:calc(100lvh - 100svh + 12svh); }
 .ghost-copy .display { font-size:clamp(2.9rem,7vw,7rem); }
 @media (prefers-reduced-motion:reduce) { #ghost { height:100lvh; } .ghost-stage { opacity:1; } }
+/* Scroll feel, 2026-12-01: hand-offs between chapters. Free sections only; the door, ride and step-out are not touched. */
+@media (min-height:560px) { .motion #cabin { min-height:0; margin-bottom:-65svh; } .motion #cabin::after { content:""; flex:none; height:75svh; } .motion #cabin .intro { position:sticky; top:clamp(8rem,22svh,16rem); } }
+.motion #cabin .intro > p.revealed .word-inner, .motion .section-copy.revealed .word-inner { transition-delay:calc(var(--word)*22ms); }
+.motion #sky { margin-top:-34svh; }
+.motion #fleet { margin-top:-22svh; position:relative; z-index:1; }
+.motion #standard { margin-bottom:-32svh; }
+.motion #standard .display { position:sticky; top:34svh; }
 </style>
 </head>
 <body>
@@ -1122,7 +1129,7 @@ footer { margin-top:clamp(5rem,14svh,10rem); display:flex; flex-wrap:wrap; justi
     const c = (n) => Math.max(0, Math.min(1, n));
     stage.style.opacity = c((t + .22) / .2) * (1 - c((t - .93) / .07));
     if (!v.isConnected || !v.duration) return;
-    const p = c((t + .04) / .8);
+    const p = c((t + .04) / .9);
     target = p * (v.duration - .05);
     if (!busy && Math.abs(v.currentTime - target) > .02) { busy = true; v.currentTime = target; }
   };
