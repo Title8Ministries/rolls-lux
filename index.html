@@ -228,6 +228,27 @@ footer { margin-top:clamp(5rem,14svh,10rem); display:flex; flex-wrap:wrap; justi
 .motion #cabin .intro > p.revealed .word-inner, .motion .section-copy.revealed .word-inner { transition-delay:calc(var(--word)*22ms); }
 .motion #sky { margin-top:-34svh; }
 .motion #fleet { margin-top:-22svh; position:relative; z-index:1; }
+/* The Rolls Lux standard, 2026-12-01: Ryan's own words from his live site, set as a ledger. A flow section between the cities and "By Invitation."; no approved scene is touched. */
+#creed { padding-block:clamp(5rem,14svh,10rem) clamp(1.5rem,4svh,3rem); }
+#creed .display { font-size:clamp(2rem,4.4vw,4.2rem); max-width:21ch; }
+#creed .section-copy { max-width:30rem; }
+.creed-list { list-style:none; margin:clamp(2.4rem,6svh,4.2rem) 0 0; padding:0; border-top:1px solid rgba(231,234,240,.13); }
+.creed-list li { display:grid; grid-template-columns:4.5rem minmax(0,.75fr) minmax(0,1.5fr); column-gap:clamp(1.5rem,4vw,4rem); align-items:baseline; padding-block:clamp(1.5rem,3.6svh,2.4rem); border-bottom:1px solid rgba(231,234,240,.13); }
+.creed-list .n { font:italic 400 1.15rem/1 "Instrument Serif",Georgia,serif; color:var(--muted); --rest:var(--muted); }
+.creed-list h3 { margin:0; font:400 clamp(1.8rem,3.1vw,2.9rem)/1.05 "Instrument Serif",Georgia,serif; letter-spacing:-.01em; }
+.creed-list p { margin:0; max-width:36rem; color:var(--muted); --rest:var(--muted); }
+.creed-close { margin-top:clamp(3.5rem,10svh,6.5rem); max-width:44rem; margin-left:auto; text-align:right; }
+.creed-close .line { margin:0 0 1.4rem; font:italic 400 clamp(1.6rem,2.8vw,2.6rem)/1.15 "Instrument Serif",Georgia,serif; }
+.creed-tags { display:grid; grid-template-columns:auto auto; justify-content:end; column-gap:2.2rem; row-gap:.55rem; }
+.creed-tags .caps { margin:0; color:#B9C0CC; --rest:#B9C0CC; }
+.motion #creed { margin-bottom:-16svh; }
+@media (max-width:699px) {
+  .creed-list li { grid-template-columns:1.8rem minmax(0,1fr); column-gap:.9rem; row-gap:.6rem; }
+  .creed-list p { grid-column:2; }
+  .creed-close { text-align:left; margin-left:0; }
+  .creed-tags { grid-template-columns:minmax(0,1fr); justify-content:start; row-gap:.3rem; }
+  .creed-tags .caps { letter-spacing:.18em; }
+}
 .motion #standard { margin-bottom:-32svh; }
 .motion #standard .display { position:sticky; top:34svh; }
 </style>
@@ -343,6 +364,27 @@ footer { margin-top:clamp(5rem,14svh,10rem); display:flex; flex-wrap:wrap; justi
         <li class="reveal">Downtown, the Arena District and the Short North</li>
         <li class="reveal">New Albany, Dublin, Upper Arlington and Easton</li>
       </ul>
+    </div>
+  </section>
+  <section id="creed" class="chapter" aria-labelledby="creed-title">
+    <p class="caps eyebrow reveal">The Rolls Lux standard</p>
+    <h2 class="display reveal" id="creed-title">Luxury chauffeur service in Columbus and Miami, <em>held to one standard.</em></h2>
+    <p class="section-copy reveal">Luxury is more than the vehicle. It is the standard of the people entrusted with your journey.</p>
+    <ol class="creed-list">
+      <li><span class="n reveal">01</span><h3 class="reveal">Discretion</h3><p class="reveal">What happens during your journey remains part of your journey.</p></li>
+      <li><span class="n reveal">02</span><h3 class="reveal">Punctuality</h3><p class="reveal">Being on time is not the goal. Being prepared before you arrive is.</p></li>
+      <li><span class="n reveal">03</span><h3 class="reveal">Presentation</h3><p class="reveal">Every vehicle, chauffeur, and interaction should reflect the same standard.</p></li>
+      <li><span class="n reveal">04</span><h3 class="reveal">Anticipation</h3><p class="reveal">Exceptional service solves needs before they become requests.</p></li>
+      <li><span class="n reveal">05</span><h3 class="reveal">Trust</h3><p class="reveal">Our clients place more than their transportation in our hands.</p></li>
+    </ol>
+    <div class="creed-close">
+      <p class="line reveal">The finest service is often the service no one else notices.</p>
+      <div class="creed-tags">
+        <p class="caps reveal">Private chauffeurs</p>
+        <p class="caps reveal">Controlled arrivals and departures</p>
+        <p class="caps reveal">Discretion for public figures</p>
+        <p class="caps reveal">Security-minded families</p>
+      </div>
     </div>
   </section>
   <section id="standard" class="chapter" aria-label="The standard">
